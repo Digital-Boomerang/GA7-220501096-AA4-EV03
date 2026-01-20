@@ -1,0 +1,98 @@
+/**
+ * Componente: AppointmentForm
+ * Formulario para agendar una cita de revisión técnico-mecánica
+ * Maneja estado, validaciones y envío de datos
+ */
+
+import InputField from "../../components/ui/InputField";
+import Button from "../../components/ui/Button";
+import useForm from "../../hooks/useForm";
+
+function AppointmentForm() {
+  const initialValues = {
+    nombre: "",
+    placa: "",
+    fecha: "",
+    hora: ""
+  };
+
+  const validate = (values) => {
+    const errors = {};
+
+    if (!values.nombre.trim()) {
+      errors.nombre = "El nombre es obligatorio";
+    }
+
+    if (!values.placa.trim()) {
+      errors.placa = "La placa es obligatoria";
+    }
+
+    if (!values.fecha) {
+      errors.fecha = "La fecha es obligatoria";
+    }
+
+    if (!values.hora) {
+      errors.hora = "La hora es obligatoria";
+    }
+
+    return errors;
+  };
+
+  const {
+    values,
+    errors,
+    handleChange,
+    handleSubmit,
+    resetForm
+  } = useForm(initialValues, validate);
+
+  const onSubmit = (data) => {
+    console.log("Cita registrada:", data);
+    alert("Cita agendada correctamente");
+    resetForm();
+  };
+
+  return (
+    <form onSubmit={handleSubmit(onSubmit)} className="card p-4 shadow-sm">
+      <InputField
+        label="Nombre del propietario"
+        name="nombre"
+        value={values.nombre}
+        onChange={handleChange}
+        error={errors.nombre}
+      />
+
+      <InputField
+        label="Placa del vehículo"
+        name="placa"
+        value={values.placa}
+        onChange={handleChange}
+        error={errors.placa}
+      />
+
+      <InputField
+        label="Fecha"
+        type="date"
+        name="fecha"
+        value={values.fecha}
+        onChange={handleChange}
+        error={errors.fecha}
+      />
+
+      <InputField
+        label="Hora"
+        type="time"
+        name="hora"
+        value={values.hora}
+        onChange={handleChange}
+        error={errors.hora}
+      />
+
+      <div className="mt-3 text-center">
+        <Button type="submit" text="Agendar cita" />
+      </div>
+    </form>
+  );
+}
+
+export default AppointmentForm;
