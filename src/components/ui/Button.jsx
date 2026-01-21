@@ -1,26 +1,12 @@
 /**
- * Componente UI: Button
- * Botón reutilizable del sistema
- * Soporta:
- * - type (submit, button)
- * - texto dinámico
- * - estado deshabilitado
+ * Componente reutilizable Button
+ * Unifica el estilo de botones
  */
 
-function Button({
-  text,
-  type = "button",
-  onClick,
-  disabled = false
-}) {
+function Button({ type = "button", children }) {
   return (
-    <button
-      type={type}
-      onClick={onClick}
-      disabled={disabled}
-      className="btn btn-primary"
-    >
-      {text}
+    <button type={type} className="btn btn-primary w-100">
+      {children}
     </button>
   );
 }

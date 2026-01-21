@@ -1,21 +1,25 @@
 /**
- * Layout público
- * Contiene la estructura base del sitio:
- * Header + contenido principal + Footer
+ * Layout público de la aplicación
+ * Define la estructura base del sitio:
+ * Header + contenido principal (Outlet) + Footer
  */
 
-import Header from "../components/navigation/Header";
-import Footer from "../components/navigation/Footer";
+import { Outlet } from "react-router-dom";
+import Header from "../components/navigation/Header.jsx";
+import Footer from "../components/navigation/Footer.jsx";
 
-function PublicLayout({ children }) {
+function PublicLayout() {
   return (
     <>
+      {/* Encabezado institucional */}
       <Header />
 
-      <main className="container">
-        {children}
+      {/* Contenido dinámico según la ruta */}
+      <main className="container my-4">
+        <Outlet />
       </main>
 
+      {/* Pie de página */}
       <Footer />
     </>
   );

@@ -4,16 +4,16 @@
  * Maneja estado, validaciones y envío de datos
  */
 
-import InputField from "../../components/ui/InputField";
-import Button from "../../components/ui/Button";
-import useForm from "../../hooks/useForm";
+import InputField from "../../components/ui/InputField.jsx";
+import Button from "../../components/ui/Button.jsx";
+import useForm from "../../hooks/useForm.js";
 
 function AppointmentForm() {
   const initialValues = {
     nombre: "",
     placa: "",
     fecha: "",
-    hora: ""
+    hora: "",
   };
 
   const validate = (values) => {
@@ -38,13 +38,8 @@ function AppointmentForm() {
     return errors;
   };
 
-  const {
-    values,
-    errors,
-    handleChange,
-    handleSubmit,
-    resetForm
-  } = useForm(initialValues, validate);
+  const { values, errors, handleChange, handleSubmit, resetForm } =
+    useForm(initialValues, validate);
 
   const onSubmit = (data) => {
     console.log("Cita registrada:", data);
@@ -60,6 +55,7 @@ function AppointmentForm() {
         value={values.nombre}
         onChange={handleChange}
         error={errors.nombre}
+        required
       />
 
       <InputField
@@ -68,6 +64,7 @@ function AppointmentForm() {
         value={values.placa}
         onChange={handleChange}
         error={errors.placa}
+        required
       />
 
       <InputField
@@ -77,6 +74,7 @@ function AppointmentForm() {
         value={values.fecha}
         onChange={handleChange}
         error={errors.fecha}
+        required
       />
 
       <InputField
@@ -86,10 +84,11 @@ function AppointmentForm() {
         value={values.hora}
         onChange={handleChange}
         error={errors.hora}
+        required
       />
 
-      <div className="mt-3 text-center">
-        <Button type="submit" text="Agendar cita" />
+      <div className="mt-3">
+        <Button type="submit">Agendar cita</Button>
       </div>
     </form>
   );

@@ -14,22 +14,28 @@ function InputField({
   name,
   value,
   onChange,
-  error
+  placeholder,
+  error,
+  required = false,
 }) {
+  const inputId = `input-${name}`;
+
   return (
     <div className="mb-3">
       {/* Etiqueta del campo */}
-      <label htmlFor={name} className="form-label">
+      <label htmlFor={inputId} className="form-label">
         {label}
       </label>
 
       {/* Input */}
       <input
-        id={name}
+        id={inputId}
         name={name}
         type={type}
         value={value}
         onChange={onChange}
+        placeholder={placeholder}
+        required={required}
         className={`form-control ${error ? "is-invalid" : ""}`}
       />
 

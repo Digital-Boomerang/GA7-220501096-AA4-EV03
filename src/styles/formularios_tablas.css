@@ -1,0 +1,48 @@
+/* ======================================================
+   FORMULARIOS – AGENDA DE CITAS
+====================================================== */
+
+#form-cita {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+#form-cita .bg-light {
+  background-color: #f8f9fa !important;
+  border: 1px solid #ddd;
+}
+
+/* Etiquetas */
+#form-cita label {
+  font-weight: 600;
+}
+
+/* Inputs */
+#form-cita input {
+  border-radius: 6px;
+}
+
+/* Botón principal */
+#form-cita button {
+  background-color: #FFD700;
+  color: #000;
+  font-weight: bold;
+  border: none;
+  border-radius: 6px;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+#form-cita button:hover {
+  background-color: #e6c200;
+  transform: translateY(-2px);
+}
+
+/* Mensajes de ayuda */
+#alerta-hora {
+  font-size: 0.85rem;
+}
+
+/* Texto informativo */
+main ul li {
+  margin-bottom: 6px;
+}
