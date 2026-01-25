@@ -1,7 +1,18 @@
+// NavbarAdmin.jsx
+
 import { Link } from "react-router-dom";
 import logo from "../../assets/images/logo-cda.png";
 
 function NavbarAdmin({ titulo }) {
+  // Obtener usuario logeado desde localStorage
+  const admin = localStorage.getItem("admin");
+  const usuario = admin ? JSON.parse(admin) : null;
+
+  // Función para cerrar sesión
+  const handleLogout = () => {
+    localStorage.removeItem("admin");
+  };
+
   return (
     <nav className="navbar navbar-expand-lg navbar-dark bg-negro fixed-top px-3 shadow">
       <div className="container-fluid position-relative">
@@ -17,7 +28,12 @@ function NavbarAdmin({ titulo }) {
         </h5>
 
         {/* Botón responsive */}
-        <button className="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuAdmin">
+        <button
+          className="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#menuAdmin"
+        >
           <span className="navbar-toggler-icon"></span>
         </button>
 
@@ -42,8 +58,20 @@ function NavbarAdmin({ titulo }) {
               </Link>
             </li>
 
+            {usuario && (
+              <li className="nav-item d-flex align-items-center">
+                <span className="text-light small me-2">
+                  Hola, {usuario.nombre}
+                </span>
+              </li>
+            )}
+
             <li className="nav-item">
-              <Link className="btn btn-sm btn-outline-warning" to="/login">
+              <Link
+                className="btn btn-sm btn-outline-warning"
+                to="/login"
+                onClick={handleLogout}
+              >
                 <i className="bi bi-box-arrow-right me-1"></i>Salir
               </Link>
             </li>

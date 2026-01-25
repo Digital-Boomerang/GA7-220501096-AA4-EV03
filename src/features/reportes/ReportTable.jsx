@@ -9,7 +9,7 @@ function ReportTable({ reports }) {
     { header: "Fecha", accessor: "date" },
     { header: "Total Citas", accessor: "appointments" },
     { header: "Ingresos ($)", accessor: "income" },
-    { header: "Certificados Emitidos", accessor: "certificates" }
+   
   ];
 
   return <DataTable columns={columns} data={reports} />;

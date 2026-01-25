@@ -20,6 +20,8 @@ import LoginView from "../features/autenticacion/LoginView.jsx";
 import AdminDashboard from "../features/admin/AdminDashboard.jsx";
 import UserManagement from "../features/admin/UserManagement.jsx";
 import AdminStats from "../features/admin/AdminStats.jsx";
+import ReportsView from "../features/reportes/ReportsView";
+
 
 function AppRouter() {
   return (
@@ -43,6 +45,7 @@ function AppRouter() {
           <Route index element={<AdminDashboard />} />
           <Route path="usuarios" element={<UserManagement />} />
           <Route path="estadisticas" element={<AdminStats />} />
+          <Route path="reportes" element={<ReportsView />} />
         </Route>
 
         {/* ===== Fallback ===== */}

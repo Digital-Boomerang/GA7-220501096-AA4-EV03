@@ -1,7 +1,9 @@
-import { NavLink } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
 import logo from "../../assets/images/logo-cda.png";
 
 function Header() {
+  const navigate = useNavigate();
+
   return (
     <nav className="navbar navbar-expand-lg navbar-dark bg-negro fixed-top px-3">
       <div className="container-fluid">
@@ -50,13 +52,14 @@ function Header() {
 
             {/* LOGIN */}
             <li className="nav-item">
-              <NavLink
-                to="/login"
+              {/* Usamos button + navigate para evitar problemas con collapse */}
+              <button
                 className="btn btn-warning fw-bold px-3"
+                onClick={() => navigate("/login")}
               >
                 <i className="bi bi-person-circle me-1"></i>
                 Ingresar
-              </NavLink>
+              </button>
             </li>
 
           </ul>
