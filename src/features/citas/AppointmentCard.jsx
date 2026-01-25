@@ -1,8 +1,3 @@
-/**
- * Componente: AppointmentCard
- * Tarjeta individual de una cita
- */
-
 function AppointmentCard({ appointment }) {
   const { nombre, placa, fecha, hora } = appointment;
 

@@ -1,33 +1,28 @@
 /**
  * Hook: useForm
  * Maneja estado, cambios y validaciones de formularios
- * Reutilizable en toda la aplicación
  */
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 function useForm(initialValues, validate) {
   const [values, setValues] = useState(initialValues);
   const [errors, setErrors] = useState({});
 
-  /**
-   * Maneja cambios en los inputs
-   */
+  useEffect(() => {
+    setValues(initialValues);
+  }, [initialValues]);
+
   const handleChange = (e) => {
     const { name, value } = e.target;
-
     setValues({
       ...values,
       [name]: value
     });
   };
 
-  /**
-   * Maneja envío del formulario
-   */
   const handleSubmit = (onSubmit) => (e) => {
     e.preventDefault();
-
     const validationErrors = validate(values);
     setErrors(validationErrors);
 
@@ -36,9 +31,6 @@ function useForm(initialValues, validate) {
     }
   };
 
-  /**
-   * Resetea el formulario
-   */
   const resetForm = () => {
     setValues(initialValues);
     setErrors({});
@@ -49,7 +41,8 @@ function useForm(initialValues, validate) {
     errors,
     handleChange,
     handleSubmit,
-    resetForm
+    resetForm,
+    setValues
   };
 }
 

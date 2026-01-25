@@ -3,22 +3,15 @@
  * Muestra el listado de citas registradas
  */
 
-import { useEffect, useState } from "react";
-import { getAppointments } from "../../services/appointmentService";
 import AppointmentCard from "./AppointmentCard";
+import useAppointments from "../../hooks/useAppointments";
 
 function AppointmentList() {
-  const [appointments, setAppointments] = useState([]);
+  const { appointments, loading, error } = useAppointments();
 
-  useEffect(() => {
-    // Obtiene las citas del servicio
-    const data = getAppointments();
-    setAppointments(data);
-  }, []);
-
-  if (appointments.length === 0) {
-    return <p>No hay citas registradas.</p>;
-  }
+  if (loading) return <p>Cargando citas...</p>;
+  if (error) return <p>{error}</p>;
+  if (appointments.length === 0) return <p>No hay citas registradas.</p>;
 
   return (
     <div className="mt-4">

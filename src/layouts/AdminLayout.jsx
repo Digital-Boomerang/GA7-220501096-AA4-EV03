@@ -1,21 +1,19 @@
-/**
- * Layout administrativo
- * Estructura base del panel interno
- */
-
 import { Outlet } from "react-router-dom";
-import Sidebar from "../components/navigation/Sidebar";
+import NavbarAdmin from "../components/navigation/NavbarAdmin.jsx";
+import FooterAdmin from "../components/navigation/FooterAdmin.jsx";
 
 function AdminLayout() {
   return (
-    <div className="d-flex">
-      {/* Barra lateral */}
-      <Sidebar />
+    <div className="d-flex flex-column min-vh-100">
 
-      {/* Contenido principal */}
-      <main className="flex-grow-1 p-4">
+      <NavbarAdmin />
+
+      <main className="flex-grow-1" style={{ paddingTop: "80px" }}>
         <Outlet />
       </main>
+
+      <FooterAdmin />
+
     </div>
   );
 }
