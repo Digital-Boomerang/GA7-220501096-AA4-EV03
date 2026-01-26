@@ -1,32 +1,16 @@
 /**
  * Chatbot institucional CDA Certimotos Prado
- * Conversión del script original JavaScript a React
- * Mantiene lógica de FAQ, estados y respuestas dinámicas
+ * Versión funcional y compatible con React
  */
 
 import { useEffect, useRef, useState } from "react";
 
 function Chatbot() {
 
-  /* ===============================
-     REFERENCIAS UI
-     =============================== */
   const chatBoxRef = useRef(null);
   const chatContentRef = useRef(null);
   const userInputRef = useRef(null);
 
-  /* ===============================
-     CONFIGURACIÓN GENERAL
-     =============================== */
-  const CONFIG = {
-    MAX_LENGTH: 200,
-    MAX_INTENTOS_FALLIDOS: 2,
-    BOT_DELAY: 800
-  };
-
-  /* ===============================
-     ESTADOS DEL BOT
-     =============================== */
   const BOT_STATE = {
     INICIO: "INICIO",
     ESPERANDO: "ESPERANDO",
@@ -37,55 +21,25 @@ function Chatbot() {
   const [intentosFallidos, setIntentosFallidos] = useState(0);
   const [mensajes, setMensajes] = useState([]);
 
-  /* ===============================
-     BASE DE CONOCIMIENTO FAQ
-     =============================== */
   const FAQ = {
-    saludo: "Hola, soy el asistente virtual de Certimotos Prado. ¿En qué puedo ayudarte?",
-    horarios: "Atendemos lunes a viernes de 6:00 a.m. a 5:30 p.m., sábados de 6:00 a.m. a 3:30 p.m. y domingos de 7:00 a.m. a 1:30 p.m.",
-    documentos: "Debes presentar: cédula y licencia de conducción.",
-    cita: "Puedes agendar tu cita desde el botón Agendar Cita en la página principal.",
-    contacto: "Teléfono: (604) 408 2875 | WhatsApp: +57 317 688 1718 | Dirección: Cra 48 #65-41 Medellín",
-    operador: "Te comunicaré con un asesor humano. Por favor espera un momento.",
-    desconocido: "No logré entender tu solicitud."
+    saludo: "Hola 👋 Soy el asistente virtual de <strong>CDA Certimotos Prado</strong>. ¿Cómo puedo ayudarte?",
+    horarios: "⏰ Horarios:<br/>L–V 6:00 a.m. – 5:30 p.m.<br/>Sáb 6:00 a.m. – 3:30 p.m.<br/>Dom 7:00 a.m. – 1:30 p.m.",
+    documentos: "📄 Documentos:<br/>• Cédula<br/>• Licencia<br/>• Tarjeta de propiedad",
+    cita: "Puedes agendar tu cita desde la opción <strong>Agendar Cita</strong> en el sitio web.",
+    contacto: "📍 Cra 48 #65-41 Prado Centro<br/>📞 (604) 408 2875<br/>📲 317 688 1718",
+    operador: "Te comunicaremos con un asesor humano vía WhatsApp 📲",
+    desconocido: "No entendí tu mensaje. Usa las opciones 👇"
   };
 
-  /* ===============================
-     UTILIDADES
-     =============================== */
-  function normalizar(texto) {
-    return texto
-      .toLowerCase()
-      .normalize("NFD")
-      .replace(/[\u0300-\u036f]/g, "");
-  }
+  const agregarMensaje = (texto, emisor = "bot", opciones = false) => {
+    setMensajes(prev => [...prev, { texto, emisor, opciones }]);
+  };
 
-  function agregarMensaje(texto, emisor = "bot") {
-    setMensajes(prev => [...prev, { texto, emisor }]);
-  }
+  const mostrarOpciones = () => {
+    agregarMensaje("", "bot", true);
+  };
 
-  function limpiarInput() {
-    userInputRef.current.value = "";
-  }
-
-  /* ===============================
-     OPCIONES RÁPIDAS
-     =============================== */
-  function mostrarOpciones() {
-    agregarMensaje(
-      `<div class="chat-opciones">
-        <button data-action="cita">Agendar cita</button>
-        <button data-action="horarios">Horarios</button>
-        <button data-action="documentos">Documentos</button>
-        <button data-action="contacto">Contacto</button>
-      </div>`
-    );
-  }
-
-  /* ===============================
-     EVENTOS PRINCIPALES
-     =============================== */
-  function abrirChat() {
+  const abrirChat = () => {
     chatBoxRef.current.style.display = "block";
     userInputRef.current.focus();
 
@@ -94,55 +48,42 @@ function Chatbot() {
       mostrarOpciones();
       setEstadoActual(BOT_STATE.ESPERANDO);
     }
-  }
+  };
 
-  function cerrarChat() {
+  const cerrarChat = () => {
     chatBoxRef.current.style.display = "none";
-  }
+  };
 
-  function enviarMensaje(e) {
-    if (e.key !== "Enter") return;
-
-    let mensaje = userInputRef.current.value.trim();
-    if (!mensaje) return;
-
-    agregarMensaje(mensaje, "user");
-    limpiarInput();
-
-    setTimeout(() => procesarMensaje(mensaje), CONFIG.BOT_DELAY);
-  }
-
-  function procesarMensaje(mensaje) {
-    if (estadoActual === BOT_STATE.OPERADOR) return;
-
-    const texto = normalizar(mensaje);
-
-    if (texto.includes("hola") || texto.includes("buenas")) {
-      setIntentosFallidos(0);
-      agregarMensaje(FAQ.saludo);
-      mostrarOpciones();
-      return;
-    }
-
-    if (texto.includes("cita")) return responderAccion("cita");
-    if (texto.includes("horario")) return responderAccion("horarios");
-    if (texto.includes("documento")) return responderAccion("documentos");
-    if (texto.includes("contacto")) return responderAccion("contacto");
-
-    manejarNoEntendido();
-  }
-
-  function responderAccion(accion) {
+  const responderAccion = (accion) => {
     setIntentosFallidos(0);
     agregarMensaje(FAQ[accion] || FAQ.desconocido);
     mostrarOpciones();
-  }
+  };
 
-  function manejarNoEntendido() {
+  const enviarMensaje = (e) => {
+    if (e.key !== "Enter") return;
+    const mensaje = userInputRef.current.value.trim();
+    if (!mensaje) return;
+
+    agregarMensaje(mensaje, "user");
+    userInputRef.current.value = "";
+
+    procesarMensaje(mensaje);
+  };
+
+  const procesarMensaje = (mensaje) => {
+    if (/cita|agendar/.test(mensaje)) return responderAccion("cita");
+    if (/horario|hora/.test(mensaje)) return responderAccion("horarios");
+    if (/documento/.test(mensaje)) return responderAccion("documentos");
+    if (/contacto|direccion|telefono/.test(mensaje)) return responderAccion("contacto");
+
+    manejarNoEntendido();
+  };
+
+  const manejarNoEntendido = () => {
     setIntentosFallidos(prev => {
       const nuevo = prev + 1;
-      if (nuevo > CONFIG.MAX_INTENTOS_FALLIDOS) {
-        setEstadoActual(BOT_STATE.OPERADOR);
+      if (nuevo > 2) {
         agregarMensaje(FAQ.operador);
         return nuevo;
       }
@@ -150,52 +91,60 @@ function Chatbot() {
       mostrarOpciones();
       return nuevo;
     });
-  }
+  };
 
-  /* ===============================
-     AUTO SCROLL
-     =============================== */
   useEffect(() => {
-    if (chatContentRef.current) {
-      chatContentRef.current.scrollTop = chatContentRef.current.scrollHeight;
-    }
+    chatContentRef.current.scrollTop = chatContentRef.current.scrollHeight;
   }, [mensajes]);
 
-  /* ===============================
-     RENDER UI
-     =============================== */
   return (
-    <div id="chatbot-widget" className="chatbot-w">
+    <div className="position-fixed end-0 me-3" style={{ bottom: "90px", zIndex: 1050 }}>
 
-      {/* Botón flotante */}
-      <button className="btn btn-warning rounded-circle shadow chatbot-btn" onClick={abrirChat}>
-        <img src="/assets/chatbot-icon.svg" alt="Chatbot" className="chatbot-img" />
+      <button
+        className="btn btn-warning rounded-circle shadow"
+        style={{ width: "60px", height: "60px" }}
+        onClick={abrirChat}
+      >
+        <i className="bi bi-chat-dots-fill fs-4"></i>
       </button>
 
-      {/* Caja del chat */}
-      <div id="chatBox" ref={chatBoxRef} className="bg-white shadow rounded p-3 mt-2 chatbox-s" style={{ display: "none" }}>
+      <div ref={chatBoxRef} className="card shadow mt-2" style={{ width: "320px", display: "none" }}>
 
-        <div className="d-flex justify-content-between align-items-center mb-2">
-          <strong>Asistente Virtual</strong>
+        <div className="card-header bg-dark text-warning d-flex justify-content-between">
+          <strong>Asistente CDA</strong>
           <button className="btn btn-sm btn-light" onClick={cerrarChat}>✕</button>
         </div>
 
-        <div ref={chatContentRef} className="chatContent-s mb-2 small border p-2 rounded bg-light" style={{ height: "250px", overflowY: "auto" }}>
-          {mensajes.map((msg, index) => (
-            <p key={index}>
-              <strong>{msg.emisor === "user" ? "Tú" : "Bot"}:</strong>{" "}
-              <span dangerouslySetInnerHTML={{ __html: msg.texto }} />
-            </p>
+        <div ref={chatContentRef} className="card-body small" style={{ height: "260px", overflowY: "auto" }}>
+          {mensajes.map((msg, i) => (
+            <div key={i} className={`mb-2 ${msg.emisor === "user" ? "text-end" : ""}`}>
+              {msg.opciones ? (
+                <div className="d-flex flex-wrap gap-2">
+                  <button onClick={() => responderAccion("cita")} className="btn btn-sm btn-outline-warning">Agendar cita</button>
+                  <button onClick={() => responderAccion("horarios")} className="btn btn-sm btn-outline-warning">Horarios</button>
+                  <button onClick={() => responderAccion("documentos")} className="btn btn-sm btn-outline-warning">Documentos</button>
+                  <button onClick={() => responderAccion("contacto")} className="btn btn-sm btn-outline-warning">Contacto</button>
+                </div>
+              ) : (
+                <span
+                  className={`d-inline-block p-2 rounded ${
+                    msg.emisor === "user" ? "bg-warning text-dark" : "bg-light border"
+                  }`}
+                  dangerouslySetInnerHTML={{ __html: msg.texto }}
+                />
+              )}
+            </div>
           ))}
         </div>
 
-        <input
-          ref={userInputRef}
-          type="text"
-          className="form-control form-control-sm"
-          placeholder="Escribe tu mensaje..."
-          onKeyDown={enviarMensaje}
-        />
+        <div className="card-footer">
+          <input
+            ref={userInputRef}
+            className="form-control form-control-sm"
+            placeholder="Escribe tu mensaje…"
+            onKeyDown={enviarMensaje}
+          />
+        </div>
       </div>
     </div>
   );

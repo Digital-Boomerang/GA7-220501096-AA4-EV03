@@ -1,11 +1,22 @@
 /**
+ * Componente UI: Button.jsx
  * Componente reutilizable Button
  * Unifica el estilo de botones
  */
 
-function Button({ type = "button", children }) {
+
+function Button({
+  children,
+  type = "button",
+  className = "",
+  disabled = false
+}) {
   return (
-    <button type={type} className="btn btn-primary w-100">
+    <button
+      type={type}
+      className={className}
+      disabled={disabled}
+    >
       {children}
     </button>
   );
